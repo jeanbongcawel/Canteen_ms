@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canteen Express - User Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="userApp" class="main-app" style="display: none;">
+        <div class="app-header">
+            <h1><i class="fas fa-utensils"></i> Canteen Express - Quick Order</h1>
+            <p id="appSubtitle">Browse menu & place order</p>
+            <div class="user-info" onclick="userLogout()">
+                <i class="fas fa-user"></i> Guest User
+                <i class="fas fa-home" onclick="window.location.href='index.html'"></i>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showUserTab('userMenu')">
+                <i class="fas fa-utensils"></i> Menu & Order
+            </button>
+            <button class="tab-btn" onclick="showUserTab('userOrders')">
+                <i class="fas fa-list"></i> My Orders
+            </button>
+        </div>
+
+        <!-- User Menu Section -->
+        <div id="userMenu" class="tab-content active" style="padding: 40px;">
+            <div class="menu-section">
+                <h2>Available Menu Items</h2>
+                <div id="user-menu-grid" class="menu-grid"></div>
+            </div>
+            
+            <div class="cart-section">
+                <h2>Your Order <span id="user-sale-total" style="font-size: 18px; color: #28a745;">₱0.00</span></h2>
+                <div id="user-order-summary"></div>
+                <div class="total-display" id="user-total-amount">Total: ₱0.00</div>
+                
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <input type="text" id="customer-name" placeholder="Enter customer name" required>
+                    <button class="place-order-btn" id="user-place-order-btn" onclick="placeUserOrder()" style="flex: 1; background: #28a745;" disabled>    
+                        Place Order
+                    </button>
+                    <button class="clear-btn" onclick="clearUserCart()" style="flex: 1; background: #dc3545; color: white;">
+                        Clear
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Orders Tab -->
+        <div id="userOrders" class="tab-content" style="padding: 40px;">
+            <div class="orders-section">
+                <h2>My Orders</h2>
+                <div id="user-orders-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

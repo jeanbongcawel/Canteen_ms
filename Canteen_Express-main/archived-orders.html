@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canteen Express - Archived Orders</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-app">
+        <div class="app-header">
+            <h1>📦 Archived Orders</h1>
+            <p id="appSubtitle">Completed orders history</p>
+            <div class="user-info" onclick="window.location.href='index.html'">
+                <i class="fas fa-home"></i> Back to Home
+            </div>
+        </div>
+
+        <div class="orders-section" style="padding: 40px; max-width: 900px; margin: 0 auto;">
+            <h2>Archived Orders <span id="archiveCount">(0)</span></h2>
+            <div id="archived-orders-list"></div>
+            <button class="clear-btn" onclick="clearAllArchived()" style="background: #dc3545; margin-bottom: 20px;">
+                <i class="fas fa-trash"></i> Clear All Archives
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Auto-run on load
+        document.addEventListener('DOMContentLoaded', function() {
+            displayArchivedOrders();
+        });
+    </script>
+</body>
+</html>
+
